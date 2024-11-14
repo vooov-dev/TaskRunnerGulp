@@ -2,7 +2,6 @@ import { src, dest } from 'gulp';
 import plumber from 'gulp-plumber';
 import plumberConfig from '../utils/plumberConfig.js';
 import changed from 'gulp-changed';
-import ssi from 'gulp-ssi';
 import gulpIf from 'gulp-if';
 import htmlmin from 'gulp-htmlmin';
 import prettyHtml from 'gulp-pretty-html';
@@ -31,7 +30,6 @@ export default function html() {
 	return src(['./src/html/**/*.html', '!./src/html/blocks/**/*.html'])
 		.pipe(plumber(plumberConfig('HTML')))
 		.pipe(changed('./app')) 
-		.pipe(ssi())
 		.pipe(gulpIf( isDev, prettyHtml(prettyHtmlConfig) ))
 		.pipe(gulpIf( isProd, htmlmin(htmlminConfig) ))
 		.pipe(dest('./app'), { base: './app' })
