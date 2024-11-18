@@ -32,7 +32,8 @@ const svgSymbolConfig = {
 	},
 };
 
-export function images() {
+// Images
+function images() {
 	return src(['./src/assets/images/**/*', '!./src/assets/images/**/*.webp'], { encoding: false })
 	  // === Поток преобразования изображения в webp формат ===
 		.pipe(plumber(plumberConfig('Images: Webp')))
@@ -50,17 +51,32 @@ export function images() {
 		.on('end', browserSync.reload)
 }
 
-export function icons() {
-	return src(['./src/assets/icons/**/*', '!./src/assets/icons/**/*.ico'], { encoding: false })
-		.pipe(plumber(plumberConfig('Icons')))
-		.pipe(changed('./app/assets/icons'))
+// Icons
+export function iconSprites() {
+	return src('./src/assets/icons/sprites/**/*', { encoding: false })
+		.pipe(plumber(plumberConfig('Icon sprites')))
+		.pipe(changed('./app/assets/icons/sprites'))
 		.pipe(imagemin({ verbose: true }))
+		.pipe(dest('./app/assets/icons/original-icons'))
 		.pipe(svgSprite(svgSymbolConfig))
-		.pipe(dest('./app/assets/icons'), { base: './app/assets/icons' })
-		.pipe(src('./src/assets/icons/*.ico', { encoding: false }))
-		.pipe(dest('./app/assets/icons'), { base: './app/assets/icons' })
+		.pipe(dest('./app/assets/icons/'))
 		.on('end', browserSync.reload)
 }
+export function iconFavicon() {
+	return src('./src/assets/icons/*.ico', { encoding: false })
+		.pipe(dest('./app/assets/icons/'), { base: './app/assets/icons/' })
+		.on('end', browserSync.reload)
+}
+export function iconSingle() {
+	return src('./src/assets/icons/single-icons/**/*', { encoding: false })
+	.pipe(plumber(plumberConfig('Icons')))
+	.pipe(changed('./app/assets/icons/sprites'))
+	.pipe(imagemin({ verbose: true }))
+	.pipe(dest('./app/assets/icons/single-icons', { base: './app/assets/icons/single-icons' }))
+}
 
-const media = parallel(images, icons)
+const icons = parallel(iconSprites, iconFavicon, iconSingle);
+const media = parallel(images, icons);
+
+export {images, icons};
 export default media;
