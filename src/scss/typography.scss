@@ -1,0 +1,76 @@
+// ABSTRACT
+@import './abstract/variables';
+@import './abstract/functions';
+@import './abstract/mixins';
+@import './abstract/placeholders';
+
+// UTILS
+@import './utils/helpers';
+@import './utils/mixins';
+@import './utils/transitions';
+
+// BASE
+@import './base/reset';
+@import './base/typography';
+
+// LAYOUTS
+@import './layouts/container';
+@import './layouts/layout';
+
+// COMPONENTS
+@import './components/buttons';
+@import './components/form';
+@import './components/input';
+@import './components/icons';
+
+// SECTIONS
+@import './sections/header';
+@import './sections/footer';
+
+.typography-wrapper {
+	display: flex;
+	flex-direction: column;
+	border: 2px solid black;
+
+	&__header {
+		padding: 20px;
+		text-align: center;
+
+		border-bottom: 1px solid black;
+	}
+	&__content {
+		display: flex;
+		justify-content: space-between;	
+		flex-wrap: wrap;
+		padding: 20px;
+	}
+	&__title {
+		text-transform: uppercase;
+	}
+	&__left, &__right {
+		flex-basis: 50%;
+		padding: 0 30px;
+	}
+	&__left {
+		border-right: 1px solid black;
+	}
+	&__block {
+		width: 100%;
+		padding: 30px;
+
+		&:first-child {
+			padding-top: 0px;
+		}
+		&:not(:last-child) {
+			border-bottom: 1px solid black;
+		}
+	}
+
+}
+
+.text-sm {
+	font-size: $font-size-sm;
+}
+.text-lg {
+	font-size: $font-size-lg;
+}

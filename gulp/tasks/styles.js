@@ -21,7 +21,7 @@ const isDev = nodeEnv === 'development';
 const isProd = !isDev;
 
 const configRename = {
-	basename: 'styles',
+	// basename: 'styles',
 	suffix: '.min',
 	extname: '.css'
 }
@@ -35,7 +35,7 @@ const configCleanCss = {
 
 
 export default function styles() {
-	return src('./src/scss/main.scss')
+	return src('./src/scss/*.scss')
 		.pipe(plumber(plumberConfig('Styles')))
 		.pipe(changed('./app/css'))
 		.pipe(gulpIf( isDev, sourceMaps.init() ))
